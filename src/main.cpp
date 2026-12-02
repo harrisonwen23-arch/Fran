@@ -397,7 +397,7 @@ class $modify(MacroGameLayer, GJBaseGameLayer) {
     void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         using namespace MacroRecorder;
 
-        if (this == s_playLayer && s_mode == Mode::Playback && !s_injectedInput) {
+        if (this == static_cast<GJBaseGameLayer*>(s_playLayer) && s_mode == Mode::Playback && !s_injectedInput) {
             while (s_playbackIndex < s_inputs.size()
                 && effectiveTick(s_inputs[s_playbackIndex]) <= s_currentTick) {
                 auto const event = s_inputs[s_playbackIndex++];
@@ -409,7 +409,7 @@ class $modify(MacroGameLayer, GJBaseGameLayer) {
 
         GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
 
-        if (this == s_playLayer) {
+        if (this == static_cast<GJBaseGameLayer*>(s_playLayer)) {
             ++s_currentTick;
             if (s_recoveryTesting && s_currentTick >= s_recoveryTargetTick) {
                 onCandidateSurvived();
@@ -420,10 +420,10 @@ class $modify(MacroGameLayer, GJBaseGameLayer) {
     void handleButton(bool down, int button, bool isPlayer1) {
         using namespace MacroRecorder;
 
-        if (this == s_playLayer && s_mode == Mode::Playback && !s_injectedInput) {
+        if (this == static_cast<GJBaseGameLayer*>(s_playLayer) && s_mode == Mode::Playback && !s_injectedInput) {
             return; // Ignore physical input during deterministic playback.
         }
-        if (this == s_playLayer && s_mode == Mode::Record && !s_injectedInput) {
+        if (this == static_cast<GJBaseGameLayer*>(s_playLayer) && s_mode == Mode::Record && !s_injectedInput) {
             s_inputs.push_back({s_currentTick, button, down, !isPlayer1, 0});
         }
 
