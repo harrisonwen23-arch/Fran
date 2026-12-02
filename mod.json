@@ -7,7 +7,7 @@
   },
   "id": "geode.fll-macro",
   "name": "FLL Macro Recorder",
-  "version": "v1.2.0",
+  "version": "v1.3.1",
   "developer": "FLL Macro Team",
   "description": "Records, replays, frame-fixes, and attempts automatic recovery of Geometry Dash input macros."
 }
