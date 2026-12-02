@@ -1,0 +1,6 @@
+FLL_MACRO 1
+TICK_RATE 240
+# EVENT tick button push player2 frameFix
+# Example: a press at tick 120, release at tick 121, no manual timing adjustment.
+EVENT 120 1 1 0 0
+EVENT 121 1 0 0 0
