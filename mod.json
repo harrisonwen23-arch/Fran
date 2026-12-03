@@ -1,13 +1,11 @@
 {
   "geode": "6.1.0",
   "gd": {
-    "win": "2.2091",
-    "mac": "2.2091",
     "android": "2.2091"
   },
   "id": "geode.fll-macro",
   "name": "FLL Macro Recorder",
-  "version": "v1.3.1",
+  "version": "1.3.3",
   "developer": "FLL Macro Team",
-  "description": "Records, replays, frame-fixes, and attempts automatic recovery of Geometry Dash input macros."
+  "description": "Records and replays FLL input macros with practice rollback, frame-fix recovery, and an in-game six-tab interface."
 }
