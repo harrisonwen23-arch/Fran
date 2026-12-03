@@ -378,40 +378,40 @@ namespace MacroRecorder {
     static std::string tabText(int tab) {
         switch (tab) {
             case 0:
-                return "DASHBOARD\\nMode: " + std::string(modeName())
-                    + "\\nSelected macro: macro.fll"
-                    + "\\nRecorded inputs: " + std::to_string(s_inputs.size())
-                    + "\\nCurrent tick: " + std::to_string(s_currentTick)
-                    + "\\nPlayback: " + (s_mode == Mode::Playback ? "Ready / active" : "Stopped")
-                    + "\\nStart position: restart from level StartPos";
+                return "DASHBOARD\nMode: " + std::string(modeName())
+                    + "\nSelected macro: macro.fll"
+                    + "\nRecorded inputs: " + std::to_string(s_inputs.size())
+                    + "\nCurrent tick: " + std::to_string(s_currentTick)
+                    + "\nPlayback: " + (s_mode == Mode::Playback ? "Ready / active" : "Stopped")
+                    + "\nStart position: restart from level StartPos";
             case 1:
-                return "MACROS\\nmacro.fll (default file)"
-                    + std::string("\\nInputs: ") + std::to_string(s_inputs.size())
-                    + "\\nFormat: FLL_MACRO 1"
-                    + "\\nUse Save / Load to manage the current macro."
-                    + "\\nMulti-file browser and import/export: pending";
+                return "MACROS\nmacro.fll (default file)"
+                    + std::string("\nInputs: ") + std::to_string(s_inputs.size())
+                    + "\nFormat: FLL_MACRO 1"
+                    + "\nUse Save / Load to manage the current macro."
+                    + "\nMulti-file browser and import/export: pending";
             case 2:
-                return "FRAME WINDOW\\nLive timing data is not currently sampled."
-                    "\\nANALYSE tests the latest player-1 click using offsets"
-                    "\\nfrom -30 to +30 ticks."
-                    "\\nA candidate is accepted after 240 simulation ticks"
-                    "\\nwithout death; this is not collision-proof verification.";
+                return "FRAME WINDOW\nLive timing data is not currently sampled."
+                    "\nANALYSE tests the latest player-1 click using offsets"
+                    "\nfrom -30 to +30 ticks."
+                    "\nA candidate is accepted after 240 simulation ticks"
+                    "\nwithout death; this is not collision-proof verification.";
             case 3:
-                return "EDITOR\\nLoaded inputs: " + std::to_string(s_inputs.size())
-                    + "\\nFix - / Fix + adjust the latest player-1 press."
-                    "\\nPer-event timeline, bookmarks, notes and ghost replay"
-                    "\\nare not implemented yet.";
+                return "EDITOR\nLoaded inputs: " + std::to_string(s_inputs.size())
+                    + "\nFix - / Fix + adjust the latest player-1 press."
+                    "\nPer-event timeline, bookmarks, notes and ghost replay"
+                    "\nare not implemented yet.";
             case 4:
-                return "SETTINGS\\nAutomatic recovery: " + std::string(s_recoveryEnabled ? "ON" : "OFF")
-                    + "\\nCheckpoint rollback: active while recording in Practice Mode"
-                    "\\nSpeed Hack, TPS, bells and persistent preferences"
-                    "\\nare not implemented yet.";
+                return "SETTINGS\nAutomatic recovery: " + std::string(s_recoveryEnabled ? "ON" : "OFF")
+                    + "\nCheckpoint rollback: active while recording in Practice Mode"
+                    "\nSpeed Hack, TPS, bells and persistent preferences"
+                    "\nare not implemented yet.";
             case 5:
-                return "ABOUT\\nFLL Macro Recorder"
-                    "\\nVersion 1.3.2"
-                    "\\nGeometry Dash 2.2091 | Geode 6.x"
-                    "\\nCustom FLL macro format, 240 ticks per second."
-                    "\\nRecovery is death-based and has known limitations.";
+                return "ABOUT\nFLL Macro Recorder"
+                    "\nVersion 1.3.4"
+                    "\nGeometry Dash 2.2091 | Geode 6.1.0 (Android64)"
+                    "\nCustom FLL macro format, 240 ticks per second."
+                    "\nRecovery is death-based and has known limitations.";
         }
         return "FLL Macro Recorder";
     }
@@ -492,38 +492,40 @@ class $modify(MacroPlayLayer, PlayLayer) {
         resetTickState();
 
         auto winSize = CCDirector::get()->getWinSize();
-        auto panelWidth = std::min(390.f, winSize.width - 24.f);
-        auto panelHeight = std::min(250.f, winSize.height - 24.f);
-        auto panel = CCLayerColor::create(ccc4(16, 24, 39, 238), panelWidth, panelHeight);
-        panel->setPosition({12.f, winSize.height - panelHeight - 12.f});
+        auto panelWidth = std::min(910.f, winSize.width - 56.f);
+        auto panelHeight = std::min(584.f, winSize.height - 56.f);
+        panelWidth = std::max(300.f, panelWidth);
+        panelHeight = std::max(220.f, panelHeight);
+        auto panel = CCLayerColor::create(ccc4(10, 19, 39, 242), panelWidth, panelHeight);
+        panel->setPosition({28.f, winSize.height - panelHeight - 28.f});
         panel->setZOrder(1000);
         panel->setID("fll-macro-panel");
         this->addChild(panel);
 
         auto header = CCLabelBMFont::create("FLL MACRO RECORDER", "goldFont.fnt");
-        header->setScale(0.48f);
+        header->setScale(0.72f);
         header->setAnchorPoint({0.f, 0.5f});
-        header->setPosition({12.f, panelHeight - 18.f});
+        header->setPosition({24.f, panelHeight - 30.f});
         panel->addChild(header);
 
         auto logoPath = (Mod::get()->getResourcesDir() / "fll-logo.png").string();
         if (auto* logo = CCSprite::create(logoPath.c_str())) {
-            logo->setPosition({panelWidth - 25.f, panelHeight - 23.f});
-            logo->setScale(0.045f);
+            logo->setPosition({panelWidth - 42.f, panelHeight - 30.f});
+            logo->setScale(0.065f);
             panel->addChild(logo);
         }
 
         auto tabs = CCMenu::create();
-        tabs->setPosition({panelWidth * 0.5f, panelHeight - 47.f});
-        const char* tabNames[] = {"Home", "Macros", "Window", "Editor", "Settings", "About"};
-        float tabSpacing = (panelWidth - 24.f) / 6.f;
+        tabs->setPosition({panelWidth * 0.5f, panelHeight - 76.f});
+        const char* tabNames[] = {"HOME", "MACROS", "WINDOW", "EDITOR", "SETTINGS", "ABOUT"};
+        float tabSpacing = (panelWidth - 48.f) / 6.f;
         for (int i = 0; i < 6; ++i) {
-            auto sprite = ButtonSprite::create(tabNames[i], 48, true, "goldFont.fnt",
-                "GJ_button_01.png", 22.f, 0.42f);
+            auto sprite = ButtonSprite::create(tabNames[i], 104, true, "goldFont.fnt",
+                "GJ_button_01.png", 30.f, 0.52f);
             auto item = CCMenuItemSpriteExtra::create(sprite, this,
                 menu_selector(MacroPlayLayer::onFllTab));
             item->setTag(i);
-            item->setPosition({-panelWidth * 0.5f + 12.f + tabSpacing * (i + 0.5f), 0.f});
+            item->setPosition({-panelWidth * 0.5f + 24.f + tabSpacing * (i + 0.5f), 0.f});
             tabs->addChild(item);
         }
         panel->addChild(tabs);
@@ -532,25 +534,27 @@ class $modify(MacroPlayLayer, PlayLayer) {
         auto content = CCLabelBMFont::create("", "chatFont.fnt");
         content->setAnchorPoint({0.f, 1.f});
         content->setAlignment(kCCTextAlignmentLeft);
-        content->setScale(0.42f);
-        content->setPosition({14.f, panelHeight - 72.f});
+        content->setScale(0.58f);
+        content->setPosition({26.f, panelHeight - 112.f});
         panel->addChild(content);
         s_contentLabel = content;
 
         auto controls = CCMenu::create();
-        controls->setPosition({panelWidth * 0.5f, 17.f});
+        controls->setPosition({panelWidth * 0.5f, 58.f});
         panel->addChild(controls);
-        addButton(controls, "Mode", this, menu_selector(MacroPlayLayer::onFllMode), -116.f, 17.f, 52);
-        addButton(controls, "Stop", this, menu_selector(MacroPlayLayer::onFllStop), -39.f, 17.f, 48);
-        addButton(controls, "Save", this, menu_selector(MacroPlayLayer::onFllSave), 39.f, 17.f, 48);
-        addButton(controls, "Load", this, menu_selector(MacroPlayLayer::onFllLoad), 116.f, 17.f, 48);
-        addButton(controls, "Fix -", this, menu_selector(MacroPlayLayer::onFllFixMinus), -78.f, -10.f, 48);
-        addButton(controls, "Fix +", this, menu_selector(MacroPlayLayer::onFllFixPlus), 0.f, -10.f, 48);
-        addButton(controls, "ANALYSE", this, menu_selector(MacroPlayLayer::onFllAnalyze), 78.f, -10.f, 64);
+        float actionGap = std::min(170.f, (panelWidth - 100.f) / 4.f);
+        addButton(controls, "MODE", this, menu_selector(MacroPlayLayer::onFllMode), -1.5f * actionGap, 18.f, 92);
+        addButton(controls, "STOP", this, menu_selector(MacroPlayLayer::onFllStop), -0.5f * actionGap, 18.f, 92);
+        addButton(controls, "SAVE", this, menu_selector(MacroPlayLayer::onFllSave), 0.5f * actionGap, 18.f, 92);
+        addButton(controls, "LOAD", this, menu_selector(MacroPlayLayer::onFllLoad), 1.5f * actionGap, 18.f, 92);
+        addButton(controls, "FIX -", this, menu_selector(MacroPlayLayer::onFllFixMinus), -actionGap, -22.f, 82);
+        addButton(controls, "FIX +", this, menu_selector(MacroPlayLayer::onFllFixPlus), 0.f, -22.f, 82);
+        addButton(controls, "ANALYSE", this, menu_selector(MacroPlayLayer::onFllAnalyze), actionGap, -22.f, 112);
+        addButton(controls, "AUTO FIX", this, menu_selector(MacroPlayLayer::onFllToggleRecovery), 0.f, -58.f, 104);
 
         auto status = CCLabelBMFont::create("Idle | Ready", "chatFont.fnt");
-        status->setScale(0.36f);
-        status->setPosition({panelWidth * 0.5f, 51.f});
+        status->setScale(0.48f);
+        status->setPosition({panelWidth * 0.5f, 104.f});
         panel->addChild(status);
 
         s_fllPanel = panel;
@@ -673,6 +677,12 @@ class $modify(MacroPlayLayer, PlayLayer) {
     void onFllFixMinus(CCObject*) { MacroRecorder::applyManualFrameFix(-1); MacroRecorder::refreshTab(); }
     void onFllFixPlus(CCObject*) { MacroRecorder::applyManualFrameFix(1); MacroRecorder::refreshTab(); }
     void onFllAnalyze(CCObject*) { MacroRecorder::beginRecovery(this, true); MacroRecorder::s_activeTab = 2; MacroRecorder::refreshTab(); }
+    void onFllToggleRecovery(CCObject*) {
+        MacroRecorder::s_recoveryEnabled = !MacroRecorder::s_recoveryEnabled;
+        MacroRecorder::setStatus(std::string("Automatic recovery ") +
+            (MacroRecorder::s_recoveryEnabled ? "enabled" : "disabled"));
+        MacroRecorder::refreshTab();
+    }
     void onFllCancel(CCObject*) { MacroRecorder::cancelRecovery(); }
 };
 
